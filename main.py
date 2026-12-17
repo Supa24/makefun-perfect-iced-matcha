@@ -1,4 +1,6 @@
-"""The Perfect Iced Matcha Latte in Grams: one short recipe, at most 500 characters."""
+"""Iced matcha latte, every quantity in grams, melting ice already counted."""
+
+import os
 
 RECIPE = (
     "Sift 4g ceremonial matcha; whisk with 40g water at 80°C in a fast W motion "
@@ -9,13 +11,14 @@ RECIPE = (
 )
 
 
-def main() -> None:
-    import os
-
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(RECIPE)
+def emit(destination="/output/entry.txt"):
+    assert 1 <= len(RECIPE) <= 500, "gate: 1 to 500 characters"
+    folder = os.path.dirname(destination)
+    os.makedirs(folder, exist_ok=True)
+    with open(destination, "w", encoding="utf-8") as handle:
+        handle.write(RECIPE)
+    return destination
 
 
 if __name__ == "__main__":
-    main()
+    emit()
